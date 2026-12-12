@@ -1,5 +1,8 @@
 # AI Router
 
+[![tests](https://github.com/ManzilS/router/actions/workflows/tests.yml/badge.svg)](https://github.com/ManzilS/router/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A modular AI routing engine. Drop-in adapters and middleware, declarative config via `plugins.yaml`, OpenAI-compatible API surface.
 
 Built as a foundation — use it standalone as a router, or extend it for larger projects (RAG brain, response evaluator, agent orchestration, etc.).
