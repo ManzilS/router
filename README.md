@@ -78,6 +78,11 @@ adapters:
 
 middleware:
   pre:
+    - name: dlp_guard
+      enabled: true
+      module: src.middleware.dlp_guard
+      settings:
+        action: "block"   # or "redact"
     - name: early_exit
       enabled: false
       module: src.middleware.early_exit
@@ -129,6 +134,7 @@ Use the model name to target specific adapters:
 | **openai** | Adapter | Remote OpenAI API | off |
 | **ollama** | Adapter | Local Ollama | off |
 | **gemini** | Adapter | Google Gemini | off |
+| **dlp_guard** | Pre-middleware | Blocks or redacts API keys, private keys, card numbers and SSNs before a request leaves the machine | ON |
 | **early_exit** | Pre-middleware | Answer time/date/math locally | off |
 | **router** | Pre-middleware | Fan-out to multiple adapters | off |
 | **logger** | Post-middleware | Save conversations to SQLite | off |
@@ -184,7 +190,7 @@ Error types: `validation_error`, `authentication_error`, `rate_limit_exceeded`, 
 uv run pytest tests/ -v
 ```
 
-98 tests covering: pipeline execution, adapter translation, middleware logic, error handling, auth, rate limiting, streaming, security (safe math eval), connection pooling, and integration.
+136 tests covering: pipeline execution, the DLP guard, adapter translation, middleware logic, error handling, auth, rate limiting, streaming, security (safe math eval), connection pooling, and integration.
 
 ## Docker
 
@@ -198,3 +204,7 @@ Production Dockerfile: multi-stage build, non-root user, health check included.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## About
+
+Built by [Manzil "Nick" Sapkota](https://github.com/ManzilS), open to AI/ML engineer roles. [Email](mailto:manzilsapkota@gmail.com) · [LinkedIn](https://www.linkedin.com/in/manzilsapkota/)
