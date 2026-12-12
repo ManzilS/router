@@ -194,3 +194,7 @@ docker run -p 8080:8080 ai-router
 ```
 
 Production Dockerfile: multi-stage build, non-root user, health check included.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
